@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapas Mentais – Psicopatologia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0d;
+    --paper: #faf8f4;
+    --accent1: #c0392b;
+    --accent2: #2980b9;
+    --accent3: #27ae60;
+    --accent4: #8e44ad;
+    --accent5: #d35400;
+    --accent6: #16a085;
+    --accent7: #c0392b;
+    --accent8: #1a252f;
+    --accent9: #f39c12;
+    --accent10: #2c3e50;
+    --gold: #b8962e;
+    --line: #e0dbd2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* COVER */
+  #cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.025) 60px,
+      rgba(255,255,255,0.025) 61px
+    );
+  }
+  #cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    position: relative;
+  }
+  #cover h1 span { color: var(--gold); font-style: italic; }
+  #cover p {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 300;
+    opacity: 0.7;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    position: relative;
+  }
+  #cover .count {
+    margin-top: 3rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    position: relative;
+  }
+  .toc {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+    margin-top: 3rem;
+    width: 100%;
+    max-width: 900px;
+    position: relative;
+  }
+  .toc-item {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 0.85rem 1.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: left;
+  }
+  .toc-item:hover { background: rgba(255,255,255,0.14); border-color: var(--gold); }
+  .toc-item .num { font-size: 0.75rem; color: var(--gold); letter-spacing: 0.15em; font-weight: 500; }
+  .toc-item .label { font-size: 1rem; font-weight: 500; margin-top: 0.2rem; }
+
+  /* NAV BAR */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  nav .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .nav-pills {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .nav-pill {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 2rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    color: var(--paper);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-pill:hover, .nav-pill.active { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; }
+
+  /* MAP SECTIONS */
+  .map-section {
+    padding: 5rem 2rem 6rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .map-section + .map-section {
+    border-top: 1px solid var(--line);
+  }
+
+  /* MAP HEADER */
+  .map-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  .map-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    line-height: 1;
+    font-weight: 700;
+    opacity: 0.08;
+    user-select: none;
+    min-width: 90px;
+  }
+  .map-title-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.1;
+  }
+  .map-title-block .subtitle {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 300;
+    opacity: 0.6;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .accent-line {
+    width: 60px;
+    height: 3px;
+    margin-top: 1rem;
+    border-radius: 2px;
+  }
+
+  /* MIND MAP CANVAS */
+  .mind-map {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  /* CENTRAL NODE */
+  .central-node {
+    padding: 1.5rem 2rem;
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    position: relative;
+    overflow: hidden;
+  }
+  .central-node::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 12px,
+      rgba(255,255,255,0.05) 12px,
+      rgba(255,255,255,0.05) 13px
+    );
+  }
+  .central-node .def {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    margin-top: 0.5rem;
+    opacity: 0.85;
+  }
+
+  /* BRANCHES */
+  .branches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .branch {
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .branch:hover {
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+  }
+  .branch-title {
+    padding: 0.85rem 1.2rem;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .branch-title .icon { font-size: 1.1rem; }
+  .branch-body {
+    padding: 1rem 1.2rem;
+    background: white;
+  }
+  .leaf {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 0.65rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .leaf:last-child { margin-bottom: 0; }
+  .leaf-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 0.45rem;
+  }
+  .leaf-label { font-weight: 600; color: var(--ink); }
+  .leaf-desc { color: #555; }
+
+  /* ALTERAÇÕES TABLE */
+  .alt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+  .alt-card {
+    padding: 0.75rem 1rem;
+    border-radius: 5px;
+    background: #f5f3ef;
+    border-left: 3px solid;
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+  .alt-card strong { display: block; margin-bottom: 0.2rem; font-size: 0.85rem; }
+
+  /* WIDE BRANCH */
+  .branch-wide { grid-column: 1 / -1; }
+
+  /* FOOTER QUOTE */
+  .map-quote {
+    margin-top: 2.5rem;
+    padding: 1.2rem 1.8rem;
+    border-left: 3px solid;
+    background: #f9f7f3;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: #555;
+  }
+
+  /* PRINT */
+  @media print {
+    nav { display: none; }
+    #cover { page-break-after: always; }
+    .map-section { page-break-inside: avoid; }
+  }
+
+  @media (max-width: 600px) {
+    .map-header { flex-direction: column; gap: 0.5rem; }
+    .map-num { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section id="cover">
+  <h1>Mapas Mentais<br><span>Psicopatologia</span></h1>
+  <p>Funções Psíquicas Básicas — Estudo Completo</p>
+  <p class="count">10 temas · Psicologia Clínica</p>
+  <div class="toc">
+    <div class="toc-item" onclick="scrollTo('s1')"><div class="num">01</div><div class="label">Consciência</div></div>
+    <div class="toc-item" onclick="scrollTo('s2')"><div class="num">02</div><div class="label">Atenção</div></div>
+    <div class="toc-item" onclick="scrollTo('s3')"><div class="num">03</div><div class="label">Orientação</div></div>
+    <div class="toc-item" onclick="scrollTo('s4')"><div class="num">04</div><div class="label">Sensopercepção</div></div>
+    <div class="toc-item" onclick="scrollTo('s5')"><div class="num">05</div><div class="label">Memória</div></div>
+    <div class="toc-item" onclick="scrollTo('s6')"><div class="num">06</div><div class="label">Afetividade</div></div>
+    <div class="toc-item" onclick="scrollTo('s7')"><div class="num">07</div><div class="label">Vontade & Psicomotricidade</div></div>
+    <div class="toc-item" onclick="scrollTo('s8')"><div class="num">08</div><div class="label">Pensamento</div></div>
+    <div class="toc-item" onclick="scrollTo('s9')"><div class="num">09</div><div class="label">Juízo de Realidade</div></div>
+    <div class="toc-item" onclick="scrollTo('s10')"><div class="num">10</div><div class="label">Linguagem</div></div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Psicopatologia</div>
+  <div class="nav-pills">
+    <button class="nav-pill" onclick="scrollTo('s1')">Consciência</button>
+    <button class="nav-pill" onclick="scrollTo('s2')">Atenção</button>
+    <button class="nav-pill" onclick="scrollTo('s3')">Orientação</button>
+    <button class="nav-pill" onclick="scrollTo('s4')">Sensopercepção</button>
+    <button class="nav-pill" onclick="scrollTo('s5')">Memória</button>
+    <button class="nav-pill" onclick="scrollTo('s6')">Afetividade</button>
+    <button class="nav-pill" onclick="scrollTo('s7')">Vontade</button>
+    <button class="nav-pill" onclick="scrollTo('s8')">Pensamento</button>
+    <button class="nav-pill" onclick="scrollTo('s9')">Juízo</button>
+    <button class="nav-pill" onclick="scrollTo('s10')">Linguagem</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 01 CONSCIÊNCIA -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="map-section" id="s1">
+  <div class="map-header">
+    <div class="map-num" style="color:var(--accent1)">01</div>
+    <div class="map-title-block">
+      <h2 style="color:var(--accent1)">Consciência</h2>
+      <div class="subtitle">Estado de Alerta & Clareza do Campo Mental</div>
+      <div class="accent-line" style="background:var(--accent1)"></div>
+    </div>
+  </div>
+  <div class="mind-map">
+    <div class="central-node" style="background:var(--accent1)">
+      CONSCIÊNCIA
+      <div class="def">Capacidade de o indivíduo dar-se conta de si mesmo e do mundo ao redor num determinado momento</div>
+    </div>
+    <div class="branches">
+      <!-- Dimensões -->
+      <div class="branch">
+        <div class="branch-title" style="background:#c0392b"><span class="icon">🔆</span> Dimensões</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#c0392b"></div><div><span class="leaf-label">Nível (quantitativo):</span> <span class="leaf-desc">grau de vigília/alerta (escala de Glasgow)</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#c0392b"></div><div><span class="leaf-label">Campo (qualitativo):</span> <span class="leaf-desc">clareza, amplitude e organização do conteúdo consciente</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#c0392b"></div><div><span class="leaf-label">Continuidade:</span> <span class="leaf-desc">manutenção do fluxo de experiências ao longo do tempo</span></div></div>
+        </div>
+      </div>
+      <!-- Estados normais -->
+      <div class="branch">
+        <div class="branch-title" style="background:#a93226"><span class="icon">✅</span> Estados Normais</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#a93226"></div><div><span class="leaf-label">Vigília:</span> <span class="leaf-desc">estado de alerta pleno, EEG de baixa amplitude e alta frequência</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#a93226"></div><div><span class="leaf-label">Sonho:</span> <span class="leaf-desc">sono REM – consciência alterada fisiologicamente</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#a93226"></div><div><span class="leaf-label">Hipnose:</span> <span class="leaf-desc">estado dissociativo voluntário e reversível</span></div></div>
+        </div>
+      </div>
+      <!-- Rebaixamento quantitativo -->
+      <div class="branch">
+        <div class="branch-title" style="background:#922b21"><span class="icon">📉</span> Rebaixamento Quantitativo</div>
+        <div class="branch-body">
+          <div class="alt-grid">
+            <div class="alt-card" style="border-color:#c0392b"><strong>Obnubilação leve</strong>Sonolência, reação lenta a estímulos; atenção flutuante</div>
+            <div class="alt-card" style="border-color:#a93226"><strong>Torpor / Sopor</strong>Reage só a estímulos intensos; resposta verbal mínima</div>
+            <div class="alt-card" style="border-color:#922b21"><strong>Coma</strong>Ausência de resposta voluntária; variados graus de reflexo</div>
+            <div class="alt-card" style="border-color:#7b241c"><strong>Morte cerebral</strong>Ausência total de atividade encefálica</div>
+          </div>
+        </div>
+      </div>
+      <!-- Alterações qualitativas -->
+      <div class="branch">
+        <div class="branch-title" style="background:#7b241c"><span class="icon">🌀</span> Alterações Qualitativas (Campo)</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#7b241c"></div><div><span class="leaf-label">Obnubilação:</span> <span class="leaf-desc">campo estreitado, lentificação global do pensamento</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#7b241c"></div><div><span class="leaf-label">Confusão mental:</span> <span class="leaf-desc">desorientação temporo-espacial, pensamento incoerente, alucinações</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#7b241c"></div><div><span class="leaf-label">Estado crepuscular:</span> <span class="leaf-desc">estreitamento do campo com atos automáticos; epile psia</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#7b241c"></div><div><span class="leaf-label">Delírio agudo (oniroide):</span> <span class="leaf-desc">experiência onírica invasiva na vigília</span></div></div>
+        </div>
+      </div>
+      <!-- Dissociação -->
+      <div class="branch">
+        <div class="branch-title" style="background:#641e16"><span class="icon">🔀</span> Dissociação da Consciência</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#641e16"></div><div><span class="leaf-label">Despersonalização:</span> <span class="leaf-desc">sentimento de estranheza em relação ao próprio self</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#641e16"></div><div><span class="leaf-label">Desrealização:</span> <span class="leaf-desc">mundo externo percebido como irreal, estranho</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#641e16"></div><div><span class="leaf-label">Fuga dissociativa:</span> <span class="leaf-desc">viagens com amnésia da identidade prévia</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#641e16"></div><div><span class="leaf-label">TID:</span> <span class="leaf-desc">alternância de estados de identidade com amnésia entre si</span></div></div>
+        </div>
+      </div>
+      <!-- Bases neurais -->
+      <div class="branch">
+        <div class="branch-title" style="background:#c0392b"><span class="icon">🧠</span> Bases Neurobiológicas</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#c0392b"></div><div><span class="leaf-label">SRAA:</span> <span class="leaf-desc">sistema reticular ativador ascendente – controle do nível de alerta</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#c0392b"></div><div><span class="leaf-label">Tálamo:</span> <span class="leaf-desc">portão de integração sensorial e filtro da consciência</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#c0392b"></div><div><span class="leaf-label">Córtex pré-frontal:</span> <span class="leaf-desc">integração e monitoramento do conteúdo consciente</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="map-quote" style="border-color:var(--accent1)">
+      "A consciência não é um lugar no cérebro; é um processo dinâmico que envolve múltiplas redes neurais em constante comunicação." — Damasio
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 02 ATENÇÃO -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="map-section" id="s2">
+  <div class="map-header">
+    <div class="map-num" style="color:var(--accent2)">02</div>
+    <div class="map-title-block">
+      <h2 style="color:var(--accent2)">Atenção</h2>
+      <div class="subtitle">Seleção e Sustentação do Foco Mental</div>
+      <div class="accent-line" style="background:var(--accent2)"></div>
+    </div>
+  </div>
+  <div class="mind-map">
+    <div class="central-node" style="background:var(--accent2)">
+      ATENÇÃO
+      <div class="def">Função que seleciona, concentra e mantém o processamento de informações relevantes, inibindo estímulos irrelevantes</div>
+    </div>
+    <div class="branches">
+      <div class="branch">
+        <div class="branch-title" style="background:#2471a3"><span class="icon">🗂️</span> Tipos de Atenção</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#2471a3"></div><div><span class="leaf-label">Seletiva:</span> <span class="leaf-desc">foco em um estímulo com inibição dos demais (cocktail party effect)</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#2471a3"></div><div><span class="leaf-label">Sustentada:</span> <span class="leaf-desc">manutenção do foco por período prolongado (vigilância)</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#2471a3"></div><div><span class="leaf-label">Dividida:</span> <span class="leaf-desc">processamento de duas tarefas simultâneas</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#2471a3"></div><div><span class="leaf-label">Alternada:</span> <span class="leaf-desc">capacidade de mudar o foco entre diferentes estímulos</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#2471a3"></div><div><span class="leaf-label">Executiva:</span> <span class="leaf-desc">controle intencional do foco em situações de conflito</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#1a5276"><span class="icon">⚡</span> Propriedades</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#1a5276"></div><div><span class="leaf-label">Amplitude:</span> <span class="leaf-desc">quantidade de estímulos abarcados simultaneamente</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1a5276"></div><div><span class="leaf-label">Concentração:</span> <span class="leaf-desc">intensidade e profundidade do foco</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1a5276"></div><div><span class="leaf-label">Tenacidade:</span> <span class="leaf-desc">resistência à distração e à fadiga</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1a5276"></div><div><span class="leaf-label">Vigilância:</span> <span class="leaf-desc">prontidão para detectar sinais raros e imprevisíveis</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#154360"><span class="icon">⬆️</span> Hiperprosexia</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#154360"></div><div><span class="leaf-label">Definição:</span> <span class="leaf-desc">atenção exacerbada, hipervigilância</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#154360"></div><div><span class="leaf-label">Mania:</span> <span class="leaf-desc">atenção volátil, captada por todo estímulo ambiental</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#154360"></div><div><span class="leaf-label">TEPT:</span> <span class="leaf-desc">hipervigilância a ameaças; estado de alarme constante</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#154360"></div><div><span class="leaf-label">Paranoia:</span> <span class="leaf-desc">atenção seletiva a detalhes confirmadores do delírio</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#2980b9"><span class="icon">⬇️</span> Hipoprosexia / Aprosexia</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#2980b9"></div><div><span class="leaf-label">Hipoprosexia:</span> <span class="leaf-desc">redução da capacidade atencional; esquizofrenia, depressão, demências</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#2980b9"></div><div><span class="leaf-label">Aprosexia:</span> <span class="leaf-desc">abolição completa da atenção voluntária</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#2980b9"></div><div><span class="leaf-label">Distraibilidade:</span> <span class="leaf-desc">fuga constante do foco, típica do TDAH e mania</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#2980b9"></div><div><span class="leaf-label">Negligência:</span> <span class="leaf-desc">incapacidade de dirigir atenção a hemiespaço contralateral (lesão parietal)</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#2471a3"><span class="icon">🧩</span> Correlatos Clínicos</div>
+        <div class="branch-body">
+          <div class="alt-grid">
+            <div class="alt-card" style="border-color:#2980b9"><strong>TDAH</strong>Déficit de atenção sustentada e executiva com impulsividade</div>
+            <div class="alt-card" style="border-color:#1a5276"><strong>Esquizofrenia</strong>Déficit de filtragem sensorial (gating) e atenção seletiva</div>
+            <div class="alt-card" style="border-color:#154360"><strong>Depressão</strong>Lentificação e dificuldade de concentração</div>
+            <div class="alt-card" style="border-color:#2980b9"><strong>Demências</strong>Declínio progressivo de todas as modalidades atencionais</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-quote" style="border-color:var(--accent2)">
+      "A atenção é o mecanismo pelo qual o cérebro decide o que é real e o que é ruído de fundo." — William James
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 03 ORIENTAÇÃO -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="map-section" id="s3">
+  <div class="map-header">
+    <div class="map-num" style="color:var(--accent3)">03</div>
+    <div class="map-title-block">
+      <h2 style="color:var(--accent3)">Orientação</h2>
+      <div class="subtitle">Localização no Tempo, Espaço e Pessoa</div>
+      <div class="accent-line" style="background:var(--accent3)"></div>
+    </div>
+  </div>
+  <div class="mind-map">
+    <div class="central-node" style="background:var(--accent3)">
+      ORIENTAÇÃO
+      <div class="def">Função que permite ao indivíduo situar-se quanto a si mesmo, ao ambiente, ao tempo e às relações interpessoais</div>
+    </div>
+    <div class="branches">
+      <div class="branch">
+        <div class="branch-title" style="background:#1e8449"><span class="icon">🧭</span> Eixos de Orientação</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#1e8449"></div><div><span class="leaf-label">Autopsíquica:</span> <span class="leaf-desc">noção de sua própria identidade (nome, idade, história de vida)</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1e8449"></div><div><span class="leaf-label">Alopsíquica temporal:</span> <span class="leaf-desc">noção de data, hora, dia da semana, estação, ano</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1e8449"></div><div><span class="leaf-label">Alopsíquica espacial:</span> <span class="leaf-desc">noção do lugar onde se está, cidade, instituição</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1e8449"></div><div><span class="leaf-label">Situacional:</span> <span class="leaf-desc">compreensão do contexto atual (hospitalização, consulta)</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#196f3d"><span class="icon">📅</span> Desorientação Temporal</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#196f3d"></div><div><span class="leaf-label">Confusão de datas:</span> <span class="leaf-desc">incapacidade de referir data, mês ou ano correntes</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#196f3d"></div><div><span class="leaf-label">Desorientação crônica:</span> <span class="leaf-desc">Alzheimer – perda progressiva da referência temporal</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#196f3d"></div><div><span class="leaf-label">Desorientação aguda:</span> <span class="leaf-desc">delirium – flutuante, pior ao anoitecer (sundowning)</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#145a32"><span class="icon">📍</span> Desorientação Espacial</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#145a32"></div><div><span class="leaf-label">Topográfica:</span> <span class="leaf-desc">incapacidade de reconhecer e navegar ambientes familiares</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#145a32"></div><div><span class="leaf-label">Agnosia de lugar:</span> <span class="leaf-desc">falha em reconhecer locais previamente conhecidos</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#145a32"></div><div><span class="leaf-label">Desorientação visuoespacial:</span> <span class="leaf-desc">perda da noção de direção (lesões parietais)</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#27ae60"><span class="icon">👤</span> Desorientação Autopsíquica</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#27ae60"></div><div><span class="leaf-label">Amnésia de identidade:</span> <span class="leaf-desc">fuga dissociativa; incapacidade de referir quem é</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#27ae60"></div><div><span class="leaf-label">Delírio de negação:</span> <span class="leaf-desc">síndrome de Cotard – nega existência do próprio eu</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#27ae60"></div><div><span class="leaf-label">Grave demência:</span> <span class="leaf-desc">perda do reconhecimento de si mesmo no espelho</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#1e8449"><span class="icon">🏥</span> Contextos Clínicos</div>
+        <div class="branch-body">
+          <div class="alt-grid">
+            <div class="alt-card" style="border-color:#27ae60"><strong>Delirium</strong>Desorientação flutuante, piora noturna, reversível se tratada causa</div>
+            <div class="alt-card" style="border-color:#1e8449"><strong>Demência</strong>Desorientação progressiva: tempo → espaço → pessoa</div>
+            <div class="alt-card" style="border-color:#196f3d"><strong>Esquizofrenia</strong>Preservada em geral; pode haver no episódio agudo</div>
+            <div class="alt-card" style="border-color:#145a32"><strong>TCE</strong>Amnésia pós-traumática com desorientação temporária</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-quote" style="border-color:var(--accent3)">
+      "Perder a orientação temporal é perder o fio narrativo que nos torna quem somos." — Eugen Bleuler
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 04 SENSOPERCEPÇÃO -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="map-section" id="s4">
+  <div class="map-header">
+    <div class="map-num" style="color:var(--accent4)">04</div>
+    <div class="map-title-block">
+      <h2 style="color:var(--accent4)">Sensopercepção</h2>
+      <div class="subtitle">Captação e Interpretação de Estímulos</div>
+      <div class="accent-line" style="background:var(--accent4)"></div>
+    </div>
+  </div>
+  <div class="mind-map">
+    <div class="central-node" style="background:var(--accent4)">
+      SENSOPERCEPÇÃO
+      <div class="def">Conjunto de processos pelos quais estímulos do mundo interno ou externo são detectados (sensação) e organizados em experiências significativas (percepção)</div>
+    </div>
+    <div class="branches">
+      <div class="branch">
+        <div class="branch-title" style="background:#7d3c98"><span class="icon">🔬</span> Distinção Básica</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#7d3c98"></div><div><span class="leaf-label">Sensação:</span> <span class="leaf-desc">registro bruto do estímulo pelos órgãos sensoriais</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#7d3c98"></div><div><span class="leaf-label">Percepção:</span> <span class="leaf-desc">interpretação e reconhecimento do estímulo via experiência anterior</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#7d3c98"></div><div><span class="leaf-label">Representação:</span> <span class="leaf-desc">imagem mental sem estímulo externo atual (memória, imaginação)</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#6c3483"><span class="icon">👁️</span> Ilusões</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#6c3483"></div><div><span class="leaf-label">Definição:</span> <span class="leaf-desc">percepção distorcida de um estímulo real existente</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#6c3483"></div><div><span class="leaf-label">Ilusão afetiva:</span> <span class="leaf-desc">afeto intenso (medo) distorce percepção — galho vira cobra</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#6c3483"></div><div><span class="leaf-label">Ilusão de atenção:</span> <span class="leaf-desc">expectativa provoca percepção errônea</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#6c3483"></div><div><span class="leaf-label">Pareidolia:</span> <span class="leaf-desc">ver rostos em nuvens; involuntária mas com crítica preservada</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#5b2c6f"><span class="icon">👻</span> Alucinações</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#5b2c6f"></div><div><span class="leaf-label">Definição:</span> <span class="leaf-desc">percepção sem estímulo externo real, com plena convicção de realidade</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#5b2c6f"></div><div><span class="leaf-label">Auditivas:</span> <span class="leaf-desc">as mais frequentes na esquizofrenia (vozes comentadoras, imperativas)</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#5b2c6f"></div><div><span class="leaf-label">Visuais:</span> <span class="leaf-desc">prevalentes no delirium, intoxicação, demência com corpos de Lewy</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#5b2c6f"></div><div><span class="leaf-label">Táteis / Cenestésicas:</span> <span class="leaf-desc">formigar, queimar; cocaína (sínd. Ekbom)</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#5b2c6f"></div><div><span class="leaf-label">Olfativas/Gustativas:</span> <span class="leaf-desc">auras epilépticas temporais, esquizofrenia</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#4a235a"><span class="icon">🌙</span> Pseudoalucinações & Variantes</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#4a235a"></div><div><span class="leaf-label">Pseudoalucinação:</span> <span class="leaf-desc">percepção no espaço subjetivo interno (voz "dentro da cabeça") sem convicção absoluta</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#4a235a"></div><div><span class="leaf-label">Alucinose:</span> <span class="leaf-desc">alucinação com crítica preservada (alcoólica)</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#4a235a"></div><div><span class="leaf-label">Hipnagógica:</span> <span class="leaf-desc">ao adormecer; fisiológica</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#4a235a"></div><div><span class="leaf-label">Hipnopômpica:</span> <span class="leaf-desc">ao despertar; narcolepsia</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#8e44ad"><span class="icon">📏</span> Alterações da Qualidade Perceptiva</div>
+        <div class="branch-body">
+          <div class="alt-grid">
+            <div class="alt-card" style="border-color:#8e44ad"><strong>Hiperestesia</strong>Limiar sensitivo rebaixado; dor, luz e som exacerbados (enxaqueca, mania)</div>
+            <div class="alt-card" style="border-color:#7d3c98"><strong>Hipoestesia / Anestesia</strong>Redução ou abolição da sensibilidade (conversão, dissociação)</div>
+            <div class="alt-card" style="border-color:#6c3483"><strong>Dismorfopsia</strong>Distorção da forma dos objetos (alucinógenos, epilepsia)</div>
+            <div class="alt-card" style="border-color:#5b2c6f"><strong>Macropsia / Micropsia</strong>Objetos percebidos maiores ou menores; sínd. de Alice</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-quote" style="border-color:var(--accent4)">
+      "Alucinação não é uma distorção da percepção — é uma percepção que ocorre sem objeto." — Karl Jaspers
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 05 MEMÓRIA -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="map-section" id="s5">
+  <div class="map-header">
+    <div class="map-num" style="color:var(--accent5)">05</div>
+    <div class="map-title-block">
+      <h2 style="color:var(--accent5)">Memória</h2>
+      <div class="subtitle">Codificação, Armazenamento e Recuperação</div>
+      <div class="accent-line" style="background:var(--accent5)"></div>
+    </div>
+  </div>
+  <div class="mind-map">
+    <div class="central-node" style="background:var(--accent5)">
+      MEMÓRIA
+      <div class="def">Conjunto de processos que permitem registrar, consolidar, armazenar e evocar informações e experiências passadas</div>
+    </div>
+    <div class="branches">
+      <div class="branch">
+        <div class="branch-title" style="background:#ba4a00"><span class="icon">⏱️</span> Por Duração</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#ba4a00"></div><div><span class="leaf-label">Memória imediata / Sensorial:</span> <span class="leaf-desc">milissegundos; ícone visual, eco auditivo</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#ba4a00"></div><div><span class="leaf-label">Memória de trabalho (MCP):</span> <span class="leaf-desc">segundos a minutos; capacidade ~7 itens; pré-frontal</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#ba4a00"></div><div><span class="leaf-label">Memória de longo prazo (MLP):</span> <span class="leaf-desc">dias a décadas; hipocampo na consolidação</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#a04000"><span class="icon">📚</span> Por Tipo (MLP)</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#a04000"></div><div><span class="leaf-label">Declarativa / Explícita:</span></div></div>
+          <div class="leaf" style="padding-left:1.2rem"><div class="leaf-dot" style="background:#d35400"></div><div><span class="leaf-label">Episódica:</span> <span class="leaf-desc">eventos pessoais com contexto espaço-temporal</span></div></div>
+          <div class="leaf" style="padding-left:1.2rem"><div class="leaf-dot" style="background:#d35400"></div><div><span class="leaf-label">Semântica:</span> <span class="leaf-desc">conhecimento de fatos e conceitos sem contexto</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#a04000"></div><div><span class="leaf-label">Não-declarativa / Implícita:</span></div></div>
+          <div class="leaf" style="padding-left:1.2rem"><div class="leaf-dot" style="background:#d35400"></div><div><span class="leaf-label">Procedural:</span> <span class="leaf-desc">habilidades motoras e hábitos (núcleos da base)</span></div></div>
+          <div class="leaf" style="padding-left:1.2rem"><div class="leaf-dot" style="background:#d35400"></div><div><span class="leaf-label">Priming:</span> <span class="leaf-desc">facilitação por exposição prévia inconsciente</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#873600"><span class="icon">📉</span> Amnésias</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#873600"></div><div><span class="leaf-label">Anterógrada:</span> <span class="leaf-desc">incapacidade de formar novas memórias após o evento; sínd. de Korsakoff</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#873600"></div><div><span class="leaf-label">Retrógrada:</span> <span class="leaf-desc">perda de memórias anteriores ao evento; TCE, ECTB</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#873600"></div><div><span class="leaf-label">Lei de Ribot:</span> <span class="leaf-desc">memórias antigas são mais resistentes que recentes</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#873600"></div><div><span class="leaf-label">Amnésia global transitória:</span> <span class="leaf-desc">episódio agudo, autolimitado, sem sequela</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#873600"></div><div><span class="leaf-label">Dissociativa:</span> <span class="leaf-desc">perda de episódios autobiográficos por trauma psíquico</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#d35400"><span class="icon">🔀</span> Paramnésias (Distorções)</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#d35400"></div><div><span class="leaf-label">Confabulação:</span> <span class="leaf-desc">preenchimento de lacunas com informações fabricadas sem intenção de mentir</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#d35400"></div><div><span class="leaf-label">Déjà vu:</span> <span class="leaf-desc">familiaridade indevida com situação nova; epilepsia temporal</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#d35400"></div><div><span class="leaf-label">Jamais vu:</span> <span class="leaf-desc">estranheza ante situação familiar</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#d35400"></div><div><span class="leaf-label">Criptomnésia:</span> <span class="leaf-desc">memória esquecida tomada como ideia original</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#d35400"></div><div><span class="leaf-label">Ecmnésia:</span> <span class="leaf-desc">revivescência intensa do passado como se fosse presente</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#ba4a00"><span class="icon">🏥</span> Quadros Clínicos</div>
+        <div class="branch-body">
+          <div class="alt-grid">
+            <div class="alt-card" style="border-color:#d35400"><strong>Doença de Alzheimer</strong>Episódica anterógrada → semântica → procedural; início insidioso</div>
+            <div class="alt-card" style="border-color:#a04000"><strong>Sínd. de Korsakoff</strong>Déficit B1; anterógrada grave + confabulação</div>
+            <div class="alt-card" style="border-color:#873600"><strong>Depressão</strong>Pseudodemência: déficit de evocação, reversível com tratamento</div>
+            <div class="alt-card" style="border-color:#d35400"><strong>TEPT</strong>Memórias intrusivas fragmentadas; déficit de memória autobiográfica coerente</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-quote" style="border-color:var(--accent5)">
+      "Lembrar não é reproduzir o passado; é reconstruí-lo no presente." — Frederic Bartlett
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 06 AFETIVIDADE -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="map-section" id="s6">
+  <div class="map-header">
+    <div class="map-num" style="color:var(--accent6)">06</div>
+    <div class="map-title-block">
+      <h2 style="color:var(--accent6)">Afetividade</h2>
+      <div class="subtitle">Emoções, Sentimentos e Humor</div>
+      <div class="accent-line" style="background:var(--accent6)"></div>
+    </div>
+  </div>
+  <div class="mind-map">
+    <div class="central-node" style="background:var(--accent6)">
+      AFETIVIDADE
+      <div class="def">Capacidade de experimentar e expressar estados emocionais que conferem tonalidade afetiva à vida psíquica e orientam o comportamento</div>
+    </div>
+    <div class="branches">
+      <div class="branch">
+        <div class="branch-title" style="background:#148f77"><span class="icon">🎨</span> Componentes</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#148f77"></div><div><span class="leaf-label">Emoção:</span> <span class="leaf-desc">resposta aguda, intensa, breve, com correlato fisiológico (taquicardia, rubor)</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#148f77"></div><div><span class="leaf-label">Sentimento:</span> <span class="leaf-desc">experiência subjetiva da emoção; duração maior, menos intenso</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#148f77"></div><div><span class="leaf-label">Humor (timia):</span> <span class="leaf-desc">estado afetivo de base, persistente, colore toda experiência</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#148f77"></div><div><span class="leaf-label">Afeto (expressão):</span> <span class="leaf-desc">manifestação observável do estado emocional (tom de voz, mímica)</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#148f77"></div><div><span class="leaf-label">Ansiedade:</span> <span class="leaf-desc">tensão difusa ante ameaça vaga ou antecipada</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#117a65"><span class="icon">📉</span> Alterações do Humor</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#117a65"></div><div><span class="leaf-label">Depressão (hipotimia):</span> <span class="leaf-desc">humor rebaixado, perda de interesse (anedonia), desesperança</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#117a65"></div><div><span class="leaf-label">Euforia / Mania (hipertimia):</span> <span class="leaf-desc">humor expansivo, grandiosidade, irritabilidade</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#117a65"></div><div><span class="leaf-label">Disforia:</span> <span class="leaf-desc">humor misto de irritabilidade, raiva e tristeza</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#117a65"></div><div><span class="leaf-label">Ansiedade patológica:</span> <span class="leaf-desc">desproporcional ao estímulo, persistente, incapacitante</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#0e6655"><span class="icon">🎭</span> Alterações da Expressão Afetiva</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#0e6655"></div><div><span class="leaf-label">Embotamento:</span> <span class="leaf-desc">redução marcada da intensidade e variedade expressiva; esquizofrenia</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#0e6655"></div><div><span class="leaf-label">Afeto inapropriado:</span> <span class="leaf-desc">incongruência entre expressão e conteúdo do pensamento (rir ao relatar morte)</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#0e6655"></div><div><span class="leaf-label">Labilidade afetiva:</span> <span class="leaf-desc">oscilações rápidas e intensas sem causa proporcional</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#0e6655"></div><div><span class="leaf-label">Alexitimia:</span> <span class="leaf-desc">dificuldade em identificar e descrever emoções próprias</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#16a085"><span class="icon">❤️</span> Sentimentos Patológicos</div>
+        <div class="branch-body">
+          <div class="alt-grid">
+            <div class="alt-card" style="border-color:#16a085"><strong>Anedonia</strong>Perda da capacidade de sentir prazer; núcleo da depressão maior</div>
+            <div class="alt-card" style="border-color:#148f77"><strong>Moria</strong>Euforia pueril, desinibida, sem grandiosidade; lesão pré-frontal</div>
+            <div class="alt-card" style="border-color:#117a65"><strong>Paratimia</strong>Inversão afetiva: choro em situações alegres e vice-versa</div>
+            <div class="alt-card" style="border-color:#0e6655"><strong>Cataplexia</strong>Perda súbita do tônus por emoção intensa; narcolepsia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-quote" style="border-color:var(--accent6)">
+      "A emoção não é um obstáculo à razão — é a base sobre a qual a razão opera." — Antônio Damásio
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 07 VONTADE & PSICOMOTRICIDADE -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="map-section" id="s7">
+  <div class="map-header">
+    <div class="map-num" style="color:var(--accent9)">07</div>
+    <div class="map-title-block">
+      <h2 style="color:var(--accent9)">Vontade & Psicomotricidade</h2>
+      <div class="subtitle">Motivação, Impulso e Expressão Motora do Psiquismo</div>
+      <div class="accent-line" style="background:var(--accent9)"></div>
+    </div>
+  </div>
+  <div class="mind-map">
+    <div class="central-node" style="background:var(--accent9)">
+      VONTADE & PSICOMOTRICIDADE
+      <div class="def">Capacidade de iniciar, dirigir e concluir ações intencionais (vontade/conação) e sua expressão através da atividade motora e gestual</div>
+    </div>
+    <div class="branches">
+      <div class="branch">
+        <div class="branch-title" style="background:#d4a017"><span class="icon">🎯</span> Vontade — Componentes</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#d4a017"></div><div><span class="leaf-label">Pulsão / Impulso:</span> <span class="leaf-desc">força motivacional primitiva, sem elaboração</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#d4a017"></div><div><span class="leaf-label">Desejo:</span> <span class="leaf-desc">impulso com representação de objeto satisfatório</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#d4a017"></div><div><span class="leaf-label">Intenção:</span> <span class="leaf-desc">planejamento e orientação da ação a um fim</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#d4a017"></div><div><span class="leaf-label">Decisão:</span> <span class="leaf-desc">seleção entre alternativas possíveis</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#d4a017"></div><div><span class="leaf-label">Execução:</span> <span class="leaf-desc">efetivação motora da ação planejada</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#b8962e"><span class="icon">⬇️</span> Hipobulia / Abulia</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#b8962e"></div><div><span class="leaf-label">Hipobulia:</span> <span class="leaf-desc">redução da vontade; esforço aumentado para qualquer ação</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#b8962e"></div><div><span class="leaf-label">Abulia:</span> <span class="leaf-desc">abolição da vontade; indiferença total às próprias necessidades</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#b8962e"></div><div><span class="leaf-label">Apatia:</span> <span class="leaf-desc">perda de motivação e interesse sem humor depressivo necessariamente</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#b8962e"></div><div><span class="leaf-label">Clínica:</span> <span class="leaf-desc">depressão, esquizofrenia deficitária, demências frontotemporais</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#9c7a1f"><span class="icon">🔥</span> Alterações por Excesso</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#9c7a1f"></div><div><span class="leaf-label">Hiperbulia:</span> <span class="leaf-desc">energia e vontade aumentadas; mania, hiperfagia, hipersexualidade</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#9c7a1f"></div><div><span class="leaf-label">Impulsividade:</span> <span class="leaf-desc">ação sem planejamento, com baixa inibição de resposta</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#9c7a1f"></div><div><span class="leaf-label">Compulsão:</span> <span class="leaf-desc">impulso irresistível com consciência da irracionalidade; TOC</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#f39c12"><span class="icon">🕺</span> Psicomotricidade</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#f39c12"></div><div><span class="leaf-label">Agitação psicomotora:</span> <span class="leaf-desc">aumento da atividade motora sem finalidade; mania, delirium</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#f39c12"></div><div><span class="leaf-label">Retardo psicomotor:</span> <span class="leaf-desc">lentificação de movimentos e fala; depressão, hipotireoidismo</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#f39c12"></div><div><span class="leaf-label">Catatonia:</span> <span class="leaf-desc">síndrome motora: estupor, mutismo, flexibilidade cérea, ecolalia</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#f39c12"></div><div><span class="leaf-label">Estereotipia:</span> <span class="leaf-desc">repetição imotivada de movimentos ou frases; esquizofrenia, TEA</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#f39c12"></div><div><span class="leaf-label">Tiques:</span> <span class="leaf-desc">movimentos involuntários, súbitos e recorrentes; Tourette</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#f39c12"></div><div><span class="leaf-label">Apraxia:</span> <span class="leaf-desc">incapacidade de realizar gestos aprendidos sem déficit motor; lesão parietal</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="map-quote" style="border-color:var(--accent9)">
+      "Toda ação é precedida por uma ação psíquica — a vontade é o corpo pensando." — Pierre Janet
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 08 PENSAMENTO -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="map-section" id="s8">
+  <div class="map-header">
+    <div class="map-num" style="color:var(--accent8)">08</div>
+    <div class="map-title-block">
+      <h2 style="color:var(--accent8)">Pensamento</h2>
+      <div class="subtitle">Curso, Forma e Conteúdo</div>
+      <div class="accent-line" style="background:var(--accent8)"></div>
+    </div>
+  </div>
+  <div class="mind-map">
+    <div class="central-node" style="background:var(--accent8)">
+      PENSAMENTO
+      <div class="def">Processo de elaboração, conexão e encadeamento de ideias, conceitos e julgamentos para resolver problemas e comunicar experiências</div>
+    </div>
+    <div class="branches">
+      <div class="branch">
+        <div class="branch-title" style="background:#273746"><span class="icon">⏩</span> Alterações do Curso (Velocidade)</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#273746"></div><div><span class="leaf-label">Fuga de ideias:</span> <span class="leaf-desc">pensamento acelerado, salto rápido entre temas; mania</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#273746"></div><div><span class="leaf-label">Taquipsiquismo:</span> <span class="leaf-desc">aceleração global do pensamento com conexões preservadas</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#273746"></div><div><span class="leaf-label">Bradipsiquismo:</span> <span class="leaf-desc">lentificação acentuada; depressão, demência</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#273746"></div><div><span class="leaf-label">Bloqueio do pensamento:</span> <span class="leaf-desc">interrupção súbita do fluxo; esquizofrenia</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#212f3d"><span class="icon">🌀</span> Alterações da Forma (Estrutura)</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#212f3d"></div><div><span class="leaf-label">Circunstancialidade:</span> <span class="leaf-desc">muitos detalhes antes de atingir a meta; chega ao destino</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#212f3d"></div><div><span class="leaf-label">Tangencialidade:</span> <span class="leaf-desc">desvia-se do tema, nunca alcança a resposta pretendida</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#212f3d"></div><div><span class="leaf-label">Desagregação:</span> <span class="leaf-desc">perda das conexões lógicas entre ideias; "salada de palavras"</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#212f3d"></div><div><span class="leaf-label">Pensamento mágico:</span> <span class="leaf-desc">pensamento concreto com crenças ilusórias de causa-efeito</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#212f3d"></div><div><span class="leaf-label">Perseveração:</span> <span class="leaf-desc">repetição persistente da mesma ideia; lesão frontal, demência</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#1a252f"><span class="icon">💡</span> Alterações do Conteúdo</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#1a252f"></div><div><span class="leaf-label">Ideia prevalente:</span> <span class="leaf-desc">ideia dominante e persistente, mas com certa crítica</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1a252f"></div><div><span class="leaf-label">Ideia supervalorizada:</span> <span class="leaf-desc">sem crítica; superestimada como verdade absoluta</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1a252f"></div><div><span class="leaf-label">Pensamento obsessivo:</span> <span class="leaf-desc">ideia intrusiva, egodistônica, com crítica preservada; TOC</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1a252f"></div><div><span class="leaf-label">Fobia:</span> <span class="leaf-desc">medo desproporcional e reconhecido como irracional</span></div></div>
+        </div>
+      </div>
+      <div class="branch branch-wide">
+        <div class="branch-title" style="background:#2c3e50"><span class="icon">🎯</span> Delírios — Tipologia Completa</div>
+        <div class="branch-body">
+          <div class="alt-grid">
+            <div class="alt-card" style="border-color:#2c3e50"><strong>Persecutório</strong>Crença de ser perseguido, espionado, envenenado; mais frequente</div>
+            <div class="alt-card" style="border-color:#273746"><strong>Grandioso</strong>Crença de poder, missão especial ou identidade nobre</div>
+            <div class="alt-card" style="border-color:#212f3d"><strong>Somático</strong>Crença de doença, parasitas ou deformidade inexistentes</div>
+            <div class="alt-card" style="border-color:#1a252f"><strong>Erotomaníaco</strong>Crença de que alguém (geralmente famoso) está apaixonado por si</div>
+            <div class="alt-card" style="border-color:#2c3e50"><strong>Ciúme (Otelo)</strong>Infidelidade do parceiro sem evidência real</div>
+            <div class="alt-card" style="border-color:#273746"><strong>Niilista (Cotard)</strong>Crença de não existir, estar morto ou o mundo ter cessado</div>
+            <div class="alt-card" style="border-color:#212f3d"><strong>Referência</strong>Eventos neutros têm significado especial e pessoal</div>
+            <div class="alt-card" style="border-color:#1a252f"><strong>Inserção/Roubo</strong>Pensamentos colocados ou retirados por forças externas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-quote" style="border-color:var(--accent8)">
+      "O delírio não é um erro de lógica — é uma certeza inabalável que resiste a toda evidência contrária." — Jaspers
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 09 JUÍZO DE REALIDADE -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="map-section" id="s9">
+  <div class="map-header">
+    <div class="map-num" style="color:var(--accent4)">09</div>
+    <div class="map-title-block">
+      <h2 style="color:var(--accent4)">Juízo de Realidade</h2>
+      <div class="subtitle">Teste de Realidade, Insight e Crítica</div>
+      <div class="accent-line" style="background:var(--accent4)"></div>
+    </div>
+  </div>
+  <div class="mind-map">
+    <div class="central-node" style="background:var(--accent4)">
+      JUÍZO DE REALIDADE
+      <div class="def">Capacidade de distinguir experiências internas (fantasia, pensamento, percepção subjetiva) da realidade externa compartilhada; inclui a autocrítica em relação à própria condição</div>
+    </div>
+    <div class="branches">
+      <div class="branch">
+        <div class="branch-title" style="background:#7d3c98"><span class="icon">🔍</span> Componentes</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#7d3c98"></div><div><span class="leaf-label">Teste de realidade:</span> <span class="leaf-desc">avaliação se percepção tem origem interna ou externa</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#7d3c98"></div><div><span class="leaf-label">Insight (crítica da doença):</span> <span class="leaf-desc">consciência de que está adoecido e precisa de tratamento</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#7d3c98"></div><div><span class="leaf-label">Senso crítico:</span> <span class="leaf-desc">capacidade de avaliar ideias e ações próprias e alheias</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#7d3c98"></div><div><span class="leaf-label">Lucidez:</span> <span class="leaf-desc">integração de consciência, orientação e juízo preservados</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#6c3483"><span class="icon">📊</span> Escala de Insight (David)</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#6c3483"></div><div><span class="leaf-label">Nível 0:</span> <span class="leaf-desc">nega completamente estar doente; não aceita tratamento</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#6c3483"></div><div><span class="leaf-label">Nível 1:</span> <span class="leaf-desc">reconhece ter "algo" mas não que seja doença mental</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#6c3483"></div><div><span class="leaf-label">Nível 2:</span> <span class="leaf-desc">aceita doença mas não precisa de medicação</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#6c3483"></div><div><span class="leaf-label">Nível 3:</span> <span class="leaf-desc">insight total; reconhece doença, sintomas e necessidade terapêutica</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#5b2c6f"><span class="icon">🚫</span> Perdas do Juízo</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#5b2c6f"></div><div><span class="leaf-label">Psicose:</span> <span class="leaf-desc">incapacidade de distinguir alucinação/delírio da realidade; quebra do teste de realidade</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#5b2c6f"></div><div><span class="leaf-label">Anosognosia:</span> <span class="leaf-desc">negação orgânica do déficit (hemiplegias após AVC parietal)</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#5b2c6f"></div><div><span class="leaf-label">Egosintonismo:</span> <span class="leaf-desc">sintoma vivido como compatível com o eu (transt. de personalidade)</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#5b2c6f"></div><div><span class="leaf-label">Demência grave:</span> <span class="leaf-desc">incapacidade de avaliar consequências e perigos reais</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#4a235a"><span class="icon">✅</span> Preservação Parcial</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#4a235a"></div><div><span class="leaf-label">Neurose (Jaspers):</span> <span class="leaf-desc">juízo preservado; sofrimento e crítica presentes (fobia, TOC)</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#4a235a"></div><div><span class="leaf-label">Depressão leve-moderada:</span> <span class="leaf-desc">insight variável; ruminações com alguma crítica</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#4a235a"></div><div><span class="leaf-label">Alucinose alcoólica:</span> <span class="leaf-desc">alucinações com crítica parcialmente preservada</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#8e44ad"><span class="icon">🏥</span> Relevância Clínica</div>
+        <div class="branch-body">
+          <div class="alt-grid">
+            <div class="alt-card" style="border-color:#8e44ad"><strong>Adesão ao tratamento</strong>Insight pobre → abandono de medicação → recaídas</div>
+            <div class="alt-card" style="border-color:#7d3c98"><strong>Internação involuntária</strong>Perda do juízo + risco: critério para hospitalização compulsória</div>
+            <div class="alt-card" style="border-color:#6c3483"><strong>Capacidade civil</strong>Avaliação do juízo fundamenta interdição e curatela</div>
+            <div class="alt-card" style="border-color:#5b2c6f"><strong>Psicoterapia</strong>Insight é preditor de resultado em intervenções psicodinâmicas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-quote" style="border-color:var(--accent4)">
+      "A fronteira entre neurose e psicose é precisamente o juízo de realidade — quando ele cede, entramos no território do incomensurável." — Jaspers
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 10 LINGUAGEM -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="map-section" id="s10">
+  <div class="map-header">
+    <div class="map-num" style="color:var(--accent2)">10</div>
+    <div class="map-title-block">
+      <h2 style="color:var(--accent2)">Linguagem</h2>
+      <div class="subtitle">Expressão, Compreensão e Comunicação Simbólica</div>
+      <div class="accent-line" style="background:var(--accent2)"></div>
+    </div>
+  </div>
+  <div class="mind-map">
+    <div class="central-node" style="background:var(--accent2)">
+      LINGUAGEM
+      <div class="def">Sistema simbólico que permite expressar pensamentos, sentimentos e intenções através de signos verbais e não-verbais compartilhados socialmente</div>
+    </div>
+    <div class="branches">
+      <div class="branch">
+        <div class="branch-title" style="background:#1f618d"><span class="icon">🗣️</span> Componentes Linguísticos</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#1f618d"></div><div><span class="leaf-label">Fonologia:</span> <span class="leaf-desc">sistema de sons e regras de combinação</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1f618d"></div><div><span class="leaf-label">Morfologia:</span> <span class="leaf-desc">estrutura e formação das palavras</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1f618d"></div><div><span class="leaf-label">Sintaxe:</span> <span class="leaf-desc">regras de organização das palavras em sentenças</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1f618d"></div><div><span class="leaf-label">Semântica:</span> <span class="leaf-desc">significado das palavras e sentenças</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1f618d"></div><div><span class="leaf-label">Pragmática:</span> <span class="leaf-desc">uso contextual e social da linguagem</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#1a5276"><span class="icon">🧠</span> Bases Neurais (Modelo de Wernicke-Geschwind)</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#1a5276"></div><div><span class="leaf-label">Área de Broca (F3 esq.):</span> <span class="leaf-desc">produção da fala, gramática, fluência</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1a5276"></div><div><span class="leaf-label">Área de Wernicke (T1 esq.):</span> <span class="leaf-desc">compreensão auditiva da linguagem</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1a5276"></div><div><span class="leaf-label">Fascículo arqueado:</span> <span class="leaf-desc">conexão entre Broca e Wernicke; afasia de condução</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#1a5276"></div><div><span class="leaf-label">Hemisfério direito:</span> <span class="leaf-desc">prosódia, metáfora, humor, sarcasmo, contexto</span></div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#154360"><span class="icon">⚡</span> Afasias (Classificação)</div>
+        <div class="branch-body">
+          <div class="alt-grid">
+            <div class="alt-card" style="border-color:#2980b9"><strong>Broca (expressiva)</strong>Fluência ↓, compreensão preservada, consciência do déficit</div>
+            <div class="alt-card" style="border-color:#1f618d"><strong>Wernicke (receptiva)</strong>Fluente mas incompreensível (jargonafasia); sem crítica</div>
+            <div class="alt-card" style="border-color:#1a5276"><strong>Global</strong>Comprometimento total de expressão e compreensão</div>
+            <div class="alt-card" style="border-color:#154360"><strong>Condução</strong>Repetição comprometida; leitura e compreensão preservadas</div>
+            <div class="alt-card" style="border-color:#2980b9"><strong>Anômica</strong>Dificuldade de nomeação; a mais branda e comum</div>
+            <div class="alt-card" style="border-color:#1f618d"><strong>Transcortical</strong>Repetição preservada; lesões nas bordas da zona da linguagem</div>
+          </div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-title" style="background:#2980b9"><span class="icon">🌀</span> Alterações Psiquiátricas da Linguagem</div>
+        <div class="branch-body">
+          <div class="leaf"><div class="leaf-dot" style="background:#2980b9"></div><div><span class="leaf-label">Logorréia:</span> <span class="leaf-desc">fala excessiva e acelerada; mania, hipomania</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#2980b9"></div><div><span class="leaf-label">Mutismo:</span> <span class="leaf-desc">ausência de fala sem déficit orgânico; catatonia, depressão grave</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#2980b9"></div><div><span class="leaf-label">Ecolalia:</span> <span class="leaf-desc">repetição das palavras do interlocutor; catatonia, TEA</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#2980b9"></div><div><span class="leaf-label">Neologismo:</span> <span class="leaf-desc">criação de palavras novas com significado idiossincrático; esquizofrenia</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#2980b9"></div><div><span class="leaf-label">Salada de palavras (jargonafasia):</span> <span class="leaf-desc">sequência sem nexo semântico ou sintático</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#2980b9"></div><div><span class="leaf-label">Discurso vago / pobre:</span> <span class="leaf-desc">empobrecimento do conteúdo; esquizofrenia deficitária, depressão</span></div></div>
+          <div class="leaf"><div class="leaf-dot" style="background:#2980b9"></div><div><span class="leaf-label">Prosódia reduzida:</span> <span class="leaf-desc">fala monótona, sem entonação emocional; depressão, esquizofrenia</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="map-quote" style="border-color:var(--accent2)">
+      "Os limites da minha linguagem significam os limites do meu mundo." — Ludwig Wittgenstein
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:var(--ink);color:var(--paper);text-align:center;padding:3rem 2rem;">
+  <div style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);margin-bottom:0.5rem;">Psicopatologia — Funções Psíquicas Básicas</div>
+  <div style="font-size:0.85rem;opacity:0.5;letter-spacing:0.1em;text-transform:uppercase;">10 mapas mentais · Psicologia Clínica</div>
+</footer>
+
+<script>
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Active nav pill on scroll
+const sections = ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10'];
+const pills = document.querySelectorAll('.nav-pill');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) current = id;
+  });
+  pills.forEach((p, i) => {
+    p.classList.toggle('active', sections[i] === current);
+  });
+});
+</script>
+</body>
+</html>
